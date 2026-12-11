@@ -1,9 +1,9 @@
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    cout << "Hello, Im Shafan" << endl;
-    cout << "I am learning C++." << "This program was compiled using g++." << endl;
+int main() {
+    cout << "Hello, Im Shafan\n"
+              << "I am learning C++."
+              << "This program was compiled using g++.\n";
     return 0;
 }
