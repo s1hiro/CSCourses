@@ -1,65 +1,89 @@
-#include "../lib/my_funcs.hpp"
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <string>
 using namespace std;
 
 int main() {
     constexpr size_t SIZE = 8;
     int scores[SIZE] = {};
 
-    for(size_t i = 0; i < SIZE; i++) {
-        scores[i] = ask<int>("Please input a score from 0-100: ", 80, false, 0);
+    for (size_t i = 0; i < SIZE; ++i) {
+        cout << "Please input a score from 0-100: ";
+        while (!(cin >> scores[i]) || scores[i] < 0 || scores[i] > 100) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a number from 0 to 100.\n";
+            cout << "Please input a score from 0-100: ";
+        }
     }
-    int total = 0;
-    double average = 0;
-    int scores70OrAbove = 0;
-    int high, low = scores[0];
 
-    for(size_t i = 0; i < SIZE; i++) {
+    int total = 0;
+    int scores70OrAbove = 0;
+    int high = scores[0];
+    int low = scores[0];
+
+    for (size_t i = 0; i < SIZE; ++i) {
         int n = scores[i];
         total += n;
-        if(n >= 70) {
-            // Count scores that meet the 70-point threshold.
+        if (n >= 70) {
             scores70OrAbove++;
         }
-        if(i != 0) {
-            // Skip the first score when checking later values against the bounds.
-            if(n > high) {
-                // Replace the highest value when this score is larger.
-                high = n;
-            }
-            if(n < low) {
-                // Replace the lowest value when this score is smaller.
-                low = n;
-            }
+        if (n > high) {
+            high = n;
+        }
+        if (n < low) {
+            low = n;
         }
     }
 
-    average = total / SIZE;
+    double average = static_cast<double>(total) / SIZE;
 
-    log(centerString("Score Analysis", 80, "="), true);
-    log("Scores: " + separateBy(scores, ", "), true);
-    log("Total: " + to_string(total), true);
-    cout << "Average: " << fixed << setprecision(1) << average << endl;
-    log("Scores >= 70: " + to_string(scores70OrAbove), true);
-    log("Highest: " + to_string(high), true);
-    log("Lowest: " + to_string(low), true);
+    cout << "Score Analysis\n"
+         << "Scores: ";
+    for (size_t i = 0; i < SIZE; ++i) {
+        cout << scores[i];
+        if (i < SIZE - 1) {
+            cout << ", ";
+        }
+    }
+    cout << '\n'
+         << "Total: " << total << '\n'
+         << fixed << setprecision(1)
+         << "Average: " << average << '\n'
+         << "Scores >= 70: " << scores70OrAbove << '\n'
+         << "Highest: " << high << '\n'
+         << "Lowest: " << low << '\n';
 
-    int search = ask<int>("Search for score: ", 80, false);
+    int search = 0;
+    cout << "Search for score: ";
+    while (!(cin >> search) || search < 0 || search > 100) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a number from 0 to 100.\n";
+        cout << "Search for score: ";
+    }
 
-    vector<int> matches = {};
-    for(size_t i = 0; i < SIZE; i++) {
-        int currScore = scores[i];
-        if(currScore == search) {
-            // Add only scores equal to the user's search value.
-            if(matches.size() == 0) {
-                // Show the position of the first matching score.
-                log("First match at position " + i, true);
-            } 
-            matches.emplace_back(i);
+    int matches[SIZE] = {};
+    int matchCount = 0;
+    for (size_t i = 0; i < SIZE; ++i) {
+        if (scores[i] == search) {
+            if (matchCount == 0) {
+                cout << "First match at position " << i << '\n';
+            }
+            matches[matchCount] = i;
+            matchCount++;
         }
     }
 
-    if (matches.size() > 0) {
-        // Print the match list only when at least one score was found.
-        log("All matches: " + separateBy(matches, ", "), true);
+    if (matchCount > 0) {
+        cout << "All matches: ";
+        for (int i = 0; i < matchCount; ++i) {
+            cout << matches[i];
+            if (i < matchCount - 1) {
+                cout << ", ";
+            }
+        }
+        cout << '\n';
     }
 }
