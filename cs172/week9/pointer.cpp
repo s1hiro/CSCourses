@@ -1,41 +1,51 @@
 #include <iostream>
-#include "../lib/my_funcs.hpp"
+#include <limits>
+#include <string>
 using namespace std;
 
-void increaseStock(int *ptr, int amount) {
-  *ptr = *ptr + amount;
-}
-
 int main() {
-  const int SIZE = 5;
-  int inventory[SIZE] = {12, 8, 20, 5, 15};
-  int *ptr = inventory;
+    constexpr int size = 5;
+    int inventory[size] = {12, 8, 20, 5, 15};
+    int* ptr = inventory;
 
-  // Task 1: Print all values using *(ptr + i).
-  vector<int> ptrList = {};
-  for(size_t i = 0; i < SIZE; i++) {
-    ptrList.push_back(*(ptr + i));
-  }
-  log("Pointer list: " + separateBy(ptrList, ", "), true);
+    cout << "Pointer list: ";
+    for (int i = 0; i < size; ++i) {
+        cout << *(ptr + i);
+        if (i < size - 1) {
+            cout << ", ";
+        }
+    }
+    cout << '\n';
 
-  // Task 2: Change third value to 30 using a pointer.
-  *(ptr + 2) = 30;
+    *(ptr + 2) = 30;
 
-  // Task 3: Prompt for an index (0 to 4) and new value.
-  int newIdx = ask<int>("Please enter an index from 0 to 4: ", 80, false);
-  double newNum = ask<double>("Please enter a new number for index " + to_string(newIdx) + ": ", 80);
-  string strIdx = to_string(newIdx);
-  log("idx: " + strIdx + " mod 1: " + to_string(newIdx % 1));
-  *(ptr + newIdx) = newNum;
+    int newIndex = 0;
+    cout << "Please enter an index from 0 to 4: ";
+    while (!(cin >> newIndex) || newIndex < 0 || newIndex > 4) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter an index from 0 to 4.\n";
+        cout << "Please enter an index from 0 to 4: ";
+    }
 
-  // Check that the index is valid before accessing it.
-  // ^done in ask.tpp
-  // Task 4: Print updated inventory using pointer notation.
-  ptrList.clear();
-  for(size_t i = 0; i < SIZE; i++) {
-    ptrList.push_back(*(ptr + i));
-  }
-  log("Pointer list: " + separateBy(ptrList, ", "), true);
+    double newNumber = 0;
+    cout << "Please enter a new number for index " << newIndex << ": ";
+    while (!(cin >> newNumber)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a valid number.\n";
+        cout << "Please enter a new number for index " << newIndex << ": ";
+    }
+    *(ptr + newIndex) = static_cast<int>(newNumber);
 
-  return 0;
+    cout << "Pointer list: ";
+    for (int i = 0; i < size; ++i) {
+        cout << *(ptr + i);
+        if (i < size - 1) {
+            cout << ", ";
+        }
+    }
+    cout << '\n';
+
+    return 0;
 }
