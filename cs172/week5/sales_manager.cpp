@@ -1,89 +1,82 @@
-#include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <limits>
-#include <string>
-#include <vector>
 using namespace std;
 
 int main() {
-    cout << "====================\n"
-              << "Welcome to S1Sales!\n"
-              << "====================\n";
+    int choice;
 
-    string action;
     do {
-        cout << "Please type one of the following!\n"
-                  << "(1)Record Sales\n"
-                  << "(2)View sales report\n"
-                  << "(3)Exit\n";
-        getline(cin, action);
+        cout << "\n1. Record sales\n";
+        cout << "2. View sales report\n";
+        cout << "3. Quit\n";
+        cout << "Choose an option: ";
+        cin >> choice;
 
-        while (
-            action != "1" &&
-            action != "2" &&
-            action != "3" &&
-            action != "Record Sales" &&
-            action != "View sales report" &&
-            action != "Exit"
-        ) {
-            cout << "Please choose one of the listed options.\n";
-            getline(cin, action);
+        while (cin.fail() || choice < 1 || choice > 3) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter 1, 2, or 3: ";
+            cin >> choice;
         }
 
-        if (action == "1" || action == "Record Sales") {
-            int transactionCount = 0;
-            while (!(cin >> transactionCount) || transactionCount < 0) {
+        if (choice == 1) {
+            int transactionCount;
+            cout << "How many transactions will you enter? ";
+            while (!(cin >> transactionCount) || transactionCount <= 0) {
                 cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "How many transactions will you be recording? ";
+                cout << "Enter a positive number of transactions: ";
             }
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-            ofstream output("output.txt", ios::app);
-            if (!output) {
-                cerr << "Could not open output.txt for writing.\n";
+            ofstream outputFile("sales.txt");
+            if (!outputFile) {
+                cerr << "Could not open sales.txt for writing.\n";
                 return 1;
             }
 
-            cout << "Enter transaction amounts:\n";
             for (int i = 0; i < transactionCount; ++i) {
-                double sale = 0;
+                double sale;
+                cout << "Enter sale " << i + 1 << ": ";
                 while (!(cin >> sale) || sale < 0) {
                     cin.clear();
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                    cout << "$";
+                    cout << "Enter a nonnegative sale amount: ";
                 }
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                output << sale << '\n';
+                outputFile << sale << endl;
             }
 
+            outputFile.close();
             cout << "Sales successfully recorded!\n";
-        } else if (action == "2" || action == "View sales report") {
-            ifstream input("output.txt");
-            vector<double> sales;
-            double sale = 0;
-            while (input >> sale) {
-                sales.push_back(sale);
-            }
-
-            if (sales.empty()) {
-                cout << "There are no sales logged.\n";
+        } else if (choice == 2) {
+            ifstream inputFile("sales.txt");
+            if (!inputFile) {
+                cout << "No sales file was found.\n";
             } else {
+                double sale;
                 double total = 0;
-                for (double amount : sales) {
-                    total += amount;
+                int count = 0;
+
+                while (inputFile >> sale) {
+                    total += sale;
+                    count++;
                 }
 
-                cout << "Number of sales: " << sales.size() << '\n'
-                          << fixed << setprecision(2)
-                          << "Total Sales: $" << total << '\n'
-                          << "Average Sale: $" << total / sales.size() << '\n';
+                inputFile.close();
+                cout << fixed << setprecision(2);
+                cout << "Number of sales: " << count << '\n';
+                cout << "Total Sales: $" << total << '\n';
+                if (count > 0) {
+                    cout << "Average Sale: $" << total / count << '\n';
+                } else {
+                    cout << "Average Sale: $0.00\n";
+                }
             }
+        } else {
+            cout << "Thanks for using S1Sales.\n";
         }
-    } while (action != "Exit" && action != "3");
+    } while (choice != 3);
 
-    cout << "Thanks for using S1Sales.\n";
-    ofstream("output.txt", ios::trunc);
     return 0;
 }
