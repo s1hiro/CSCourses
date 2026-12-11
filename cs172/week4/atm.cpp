@@ -5,94 +5,102 @@ using namespace std;
 
 int main() {
     string name;
-    cout << "What is your name? ";
-    getline(cin, name);
+    double income;
+    double expenses;
+    double savings;
+    int creditScore;
+    double carPrice;
 
-    double income = 0;
-    while (!(cin >> income)) {
+    cout << "Customer name: ";
+    cin >> name;
+
+    cout << "Monthly income: ";
+    while (!(cin >> income) || income < 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "What is your income? $";
+        cout << "Enter a nonnegative income: ";
     }
 
-    double expenses = 0;
-    while (!(cin >> expenses)) {
+    cout << "Monthly expenses: ";
+    while (!(cin >> expenses) || expenses < 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "What is your monthly expense? $";
+        cout << "Enter nonnegative expenses: ";
     }
 
-    double savings = 0;
-    while (!(cin >> savings)) {
+    cout << "Current savings: ";
+    while (!(cin >> savings) || savings < 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "What is your current savings balance? $";
+        cout << "Enter nonnegative savings: ";
     }
 
-    int creditScore = 0;
-    while (!(cin >> creditScore)) {
+    cout << "Credit score: ";
+    while (!(cin >> creditScore) || creditScore < 300 || creditScore > 850) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "What is your credit score? $";
+        cout << "Enter a credit score from 300 through 850: ";
     }
 
-    double carPrice = 0;
-    while (!(cin >> carPrice) || carPrice < 1) {
+    cout << "Vehicle price: ";
+    while (!(cin >> carPrice) || carPrice <= 0) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "What is your prospective car price? $";
+        cout << "Enter a vehicle price greater than zero: ";
     }
 
     double remainingMoney = income - expenses;
     double downPayment = carPrice * 0.20;
-    bool hasEmergencyFund = savings == 3 * expenses;
-    bool highDebtRisk = expenses > .8 * income;
-
-    string financialStatus;
-    if (remainingMoney >= 2000.0) {
-        financialStatus = "Excellent cash flow";
-    } 
-    else if (remainingMoney >= 1000.0) {
-        financialStatus = "Good cash flow";
-    } 
-    else if (remainingMoney >= 500.0) {
-        financialStatus = "Limited cash flow";
-    } 
-    else {
-        financialStatus = "Financially strained";
+    bool hasEmergencyFund = false;
+    if (savings >= 3 * expenses) {
+        hasEmergencyFund = true;
     }
 
-    cout << financialStatus << '\n';
+    cout << "\nCustomer: " << name << '\n';
+    cout << "Remaining monthly money: $" << remainingMoney << '\n';
+    cout << "Required down payment: $" << downPayment << '\n';
 
-    string creditStatus;
+    if (remainingMoney >= 2000) {
+        cout << "Cash flow: Excellent cash flow\n";
+    } else if (remainingMoney >= 1000) {
+        cout << "Cash flow: Good cash flow\n";
+    } else if (remainingMoney >= 500) {
+        cout << "Cash flow: Limited cash flow\n";
+    } else {
+        cout << "Cash flow: Financially strained\n";
+    }
+
     if (creditScore >= 750) {
-        creditStatus = "Excellent";
-    } 
-    else if (creditScore >= 670) {
-        creditStatus = "Good";
-    } 
-    else if (creditScore >= 580) {
-        creditStatus = "Fair";
-    }
-    else {
-        creditStatus = "Poor";
-    }
-
-    cout << creditStatus << '\n';
-
-    if(carPrice > 12 * income || remainingMoney < 0) {
-        cout << "WARNING: High financial risk!\n";
+        cout << "Credit: Excellent\n";
+    } else if (creditScore >= 670) {
+        cout << "Credit: Good\n";
+    } else if (creditScore >= 580) {
+        cout << "Credit: Fair\n";
+    } else {
+        cout << "Credit: Poor\n";
     }
 
     if (remainingMoney >= 1000 && savings >= downPayment && creditScore >= 670) {
-        cout << "Financially prepared for your car!\n";
-        if(hasEmergencyFund) {
-            cout << "You have a 3 month emergency fund too.\n";
-        }
-        if(highDebtRisk) {
-            cout << "You are at risk of high debt! Proceed with caution.\n";
-        }
+        cout << "Recommendation: Financially prepared\n";
+    } else if (
+        remainingMoney >= 500 &&
+        savings >= downPayment / 2 &&
+        creditScore >= 580
+    ) {
+        cout << "Recommendation: Consider a cheaper car\n";
+    } else {
+        cout << "Recommendation: Wait and improve finances\n";
     }
-    
+
+    if (hasEmergencyFund) {
+        cout << "Three-month emergency fund: Yes\n";
+    } else {
+        cout << "Three-month emergency fund: No\n";
+    }
+
+    if (carPrice > 12 * income || remainingMoney < 0) {
+        cout << "WARNING: High financial risk!\n";
+    }
+
     return 0;
 }
