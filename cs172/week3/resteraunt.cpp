@@ -1,188 +1,207 @@
-#include <iostream>
 #include <iomanip>
-#include <unordered_map>
+#include <iostream>
+#include <limits>
 #include <sstream>
 #include <string>
-#include <format>
 using namespace std;
 
-int guiWidth = 50;
-
-void log(string output, bool nl = false) {
-        cout << output << (nl ? "\n" : "");
-}
-
-unordered_map<string, double> products = {
-        {"Burger", 8.50},
-        {"Pasta", 10},
-        {"Salad", 6.25},
-        {"Lemonade", 2.50},
-        {"Water", 1}
-};
-
-unordered_map<string, int> order;
-
-string repeatOneChar(string output, int num) {
-        string final = "";
-        for(; num > 0 ; num--) {
-                final += output;
-        };
-        return final;
-}
-
-string centerString(string text, string emptySpaceChar = " ") {
-	string spacing = repeatOneChar(emptySpaceChar, (guiWidth - text.length()) / 2);
-	return spacing + text + spacing;
-}
-
-void printBigBorder() {
-        log(repeatOneChar("=", guiWidth), true);
-};
-
-void printThinBorder() {
-        log(centerString(repeatOneChar(" - ", guiWidth / 3)), true);
-}
-
-void introText() {
-	string introText = "Welcome to S1Delights!";
-	printBigBorder();
-        log(centerString(introText), true);
-        printBigBorder();
-}
-
-int charCounter(string text) {
-	int count = 0;
-	for(int i = 0; i < text.length(); i++) { count++;};
-	return count;
-}
-
-void menu() {
-	for(auto& product : products) {
-                string name = product.first;
-		double price = product.second;
-
-		stringstream stream;
-		stream << fixed << setprecision(2) << price;
-		string strPrice = "$" + stream.str();
-
-                log(name);
-		cout << setw(guiWidth - charCounter(name));
-		log(strPrice, true);
-        }
-}
-
 int main() {
-	string currentItem;
-	int currentAmount;
-	string tempInp;
+    const int guiWidth = 50;
+    const int itemCount = 5;
+    string names[itemCount] = {"Burger", "Pasta", "Salad", "Lemonade", "Water"};
+    double prices[itemCount] = {8.50, 10, 6.25, 2.50, 1};
+    int quantities[itemCount] = {};
 
-	introText();
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
 
-	log(centerString("Here is our menu."), true);
-	printThinBorder();
-	menu();
-	printThinBorder();
+    int introSpacing = (guiWidth - 20) / 2;
+    cout << string(introSpacing, ' ') << "Welcome to S1Delights!"
+         << string(introSpacing, ' ') << '\n';
 
-	int keepOrdering = 1; //0 = stop, 1 = keepOrdering
-	int count = 0;
-	while(keepOrdering != 0) {
-		if(count < 1) {
-			// The first item gets the initial-order prompt.
-			log("What would you like to order? ");
-		} else {
-			log("Would you like anything else? ");
-			if(count % 5 == 0) {
-				// Refresh the menu after every five items.
-				log("Here is our menu again.", true);
-				printThinBorder();
-				menu();
-				printThinBorder();
-			}
-		}
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
 
-		cin >> tempInp;
+    int menuSpacing = (guiWidth - 16) / 2;
+    cout << string(menuSpacing, ' ') << "Here is our menu."
+         << string(menuSpacing, ' ') << '\n';
 
-		if(tempInp == "No" || tempInp == "no" || tempInp == "n" || tempInp == "N") {
-			// Any accepted spelling of "no" ends the ordering loop.
-			keepOrdering = 0;
-			break;
-		} else {
-			currentItem = tempInp;
-		}
+    for (int i = 0; i < guiWidth / 3; ++i) {
+        cout << " - ";
+    }
+    cout << '\n';
 
-		//if currentItem === someItemWeHave
-		log("Great choice. How many? ");
-		cin >> tempInp;
-		currentAmount = stoi(tempInp);
+    for (int i = 0; i < itemCount; ++i) {
+        cout << names[i] << setw(guiWidth - names[i].length())
+             << "$" << fixed << setprecision(2) << prices[i] << '\n';
+    }
 
-		order[currentItem] += currentAmount;
-		count++;
-	}
+    for (int i = 0; i < guiWidth / 3; ++i) {
+        cout << " - ";
+    }
+    cout << '\n';
 
-	printBigBorder();
-	log(centerString("Ok, Thank you for ordering!"), true);
-	printBigBorder();
-	log(centerString("Here is your receipt:"), true);
+    int orderCount = 0;
+    while (true) {
+        if (orderCount == 0) {
+            cout << "What would you like to order? ";
+        } else {
+            cout << "Would you like anything else? ";
+        }
 
-	double totalExpense = 0;
+        string item;
+        cin >> item;
 
-	for(auto& item : order) {
-	        string name = item.first;
-	        string amount = to_string(item.second);
+        if (item == "No" || item == "no" || item == "n" || item == "N") {
+            break;
+        }
 
-	        // 1. Build and log the item text
-	        string leftText = name + repeatOneChar(" ", 11 - name.length()) + "x " + amount;
-	        log(leftText);
+        int itemIndex = -1;
+        for (int i = 0; i < itemCount; ++i) {
+            if (item == names[i]) {
+                itemIndex = i;
+            }
+        }
 
-	        // 2. Calculate and format the total price
-	        double totalCost = stoi(amount) * products[name];
+        while (itemIndex == -1) {
+            cout << "Please choose an item from the menu.\n";
+            cout << "What would you like to order? ";
+            cin >> item;
+            itemIndex = -1;
+            for (int i = 0; i < itemCount; ++i) {
+                if (item == names[i]) {
+                    itemIndex = i;
+                }
+            }
+        }
 
-		totalExpense += totalCost;
+        int amount = 0;
+        cout << "Great choice. How many? ";
+        while (!(cin >> amount) || amount < 0) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a nonnegative number.\n";
+            cout << "Great choice. How many? ";
+        }
 
-	        stringstream stream;
-	        stream << fixed << setprecision(2) << totalCost;
-	        string totalPriceOfItem = "$" + stream.str();
+        quantities[itemIndex] += amount;
+        orderCount++;
 
-	        // 3. Align and log the formatted price string
-	        cout << setw(guiWidth - charCounter(leftText));
-	        log(totalPriceOfItem, true);
-    	}
+        if (orderCount % 5 == 0) {
+            cout << "Here is your menu again.\n";
+            for (int i = 0; i < itemCount; ++i) {
+                cout << names[i] << setw(guiWidth - names[i].length())
+                     << "$" << fixed << setprecision(2) << prices[i] << '\n';
+            }
+        }
+    }
 
-	double taxAmount = totalExpense * .08;
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
 
-	stringstream stream;
+    int receiptSpacing = (guiWidth - 23) / 2;
+    cout << string(receiptSpacing, ' ') << "Ok, Thank you for ordering!"
+         << string(receiptSpacing, ' ') << '\n';
 
-	stream << fixed << setprecision(2) << taxAmount;
-	string strTaxAmount = "$" + stream.str();
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
 
-	double tipAmount = 0;
-	string tempInput;
+    int receiptTitleSpacing = (guiWidth - 19) / 2;
+    cout << string(receiptTitleSpacing, ' ') << "Here is your receipt:"
+         << string(receiptTitleSpacing, ' ') << '\n';
 
-	log("+8% Tax" + repeatOneChar(" ", guiWidth - 7 - strTaxAmount.length()) + strTaxAmount, true);
-	printThinBorder();
-	log("Would you be so kind as to leave a hearty tip for\nthe S1Delights waiter? He has worked incredibly\nhard for this job. (%): ");
-	cin >> tempInput;
-	printThinBorder();
-	if(tempInput == "No" || tempInput == "no" || tempInput == "n" || tempInput == "N") {
-		// If the customer declines a tip, leave the tip amount at zero.
-		log("Thank you for considering it.", true);
-	} else {
-		tipAmount = totalExpense * (stod(tempInput) / 100);
+    double totalExpense = 0;
+    for (int i = 0; i < itemCount; ++i) {
+        if (quantities[i] > 0) {
+            double itemTotal = quantities[i] * prices[i];
+            totalExpense += itemTotal;
+            string leftText = names[i] + string(11 - names[i].length(), ' ')
+                            + "x " + to_string(quantities[i]);
+            cout << leftText << setw(guiWidth - leftText.length())
+                 << "$" << fixed << setprecision(2) << itemTotal << '\n';
+        }
+    }
 
-		stringstream stream;
-		stream << fixed << setprecision(2) << tipAmount;
-		string strTipAmount = "$" + stream.str();
+    double taxAmount = totalExpense * 0.08;
+    stringstream taxStream;
+    taxStream << fixed << setprecision(2) << taxAmount;
+    string taxText = "$" + taxStream.str();
+    cout << "+8% Tax" << string(guiWidth - 7 - taxText.length(), ' ')
+         << taxText << '\n';
 
-		log("+ Tip :)" + repeatOneChar(" ", guiWidth - 8 - strTipAmount.length()) + strTipAmount, true);
-		printThinBorder();
-	}
+    for (int i = 0; i < guiWidth / 3; ++i) {
+        cout << " - ";
+    }
+    cout << '\n';
 
-	stream.str("");
-        stream << fixed << setprecision(2) << totalExpense + taxAmount + (tipAmount ? tipAmount : 0);
-        string strTotalExpense = "$" + stream.str();
+    cout << "Would you be so kind as to leave a hearty tip for\n"
+         << "the S1Delights waiter? He has worked incredibly\n"
+         << "hard for this job. (%): ";
 
-	log("Total:" + repeatOneChar(" ", guiWidth - 6 - strTotalExpense.length()) + strTotalExpense, true);
-	printBigBorder();
-	log(centerString("Thanks for dining at S1Delights! Hope you return."), true);
-	printBigBorder();
-};
+    string tipInput;
+    cin >> tipInput;
+    double tipPercent = 0;
+    if (tipInput != "No" && tipInput != "no" &&
+        tipInput != "n" && tipInput != "N") {
+        bool validTip = false;
+        while (!validTip) {
+            stringstream tipStream(tipInput);
+            if ((tipStream >> tipPercent) && tipPercent >= 0) {
+                tipStream >> ws;
+                if (tipStream.eof()) {
+                    validTip = true;
+                }
+            }
+
+            if (validTip) {
+                break;
+            }
+
+            cout << "Please enter a nonnegative percentage.\n";
+            cin >> tipInput;
+        }
+    }
+
+    double tipAmount = totalExpense * (tipPercent / 100);
+    if (tipPercent > 0) {
+        stringstream tipStream;
+        tipStream << fixed << setprecision(2) << tipAmount;
+        string tipText = "$" + tipStream.str();
+        cout << "+ Tip :)" << string(guiWidth - 8 - tipText.length(), ' ')
+             << tipText << '\n';
+    } else {
+        cout << "Thank you for considering it.\n";
+    }
+
+    double finalTotal = totalExpense + taxAmount + tipAmount;
+    stringstream finalStream;
+    finalStream << fixed << setprecision(2) << finalTotal;
+    string finalText = "$" + finalStream.str();
+    cout << "Total:" << string(guiWidth - 6 - finalText.length(), ' ')
+         << finalText << '\n';
+
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
+
+    int thanksSpacing = (guiWidth - 45) / 2;
+    cout << string(thanksSpacing, ' ')
+         << "Thanks for dining at S1Delights! Hope you return."
+         << string(thanksSpacing, ' ') << '\n';
+
+    for (int i = 0; i < guiWidth; ++i) {
+        cout << '=';
+    }
+    cout << '\n';
+
+    return 0;
+}
