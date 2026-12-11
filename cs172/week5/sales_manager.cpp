@@ -1,81 +1,89 @@
-#include "../lib/my_funcs.hpp"
 #include <iostream>
 #include <fstream>
 #include <iomanip>
-#include <variant>
-#include <filesystem>
-#include <format>
+#include <limits>
+#include <string>
+#include <vector>
 using namespace std;
 
-size_t width = 80;
-
-void intro() {
-    printBorder(width, "=");
-    log(centerString("Welcome to S1Sales!", width), true, width);
-    printBorder(width, "=");
-}
-
 int main() {
-    std::filesystem::path path = std::filesystem::current_path();
-    vector<variant<string, int>> actions = {"1", "2", "3", "Record Sales", "View sales report", "Exit"};
+    cout << "====================\n"
+              << "Welcome to S1Sales!\n"
+              << "====================\n";
+
     string action;
-    intro();
-
     do {
-        action = ask<string>("Please type one of the following!\n(1)Record Sales\n(2)View sales report\n(3)Exit\n", width, actions);
+        cout << "Please type one of the following!\n"
+                  << "(1)Record Sales\n"
+                  << "(2)View sales report\n"
+                  << "(3)Exit\n";
+        getline(cin, action);
 
-        if(action == "1" || action == "Record Sales") {
-            // Either the menu number or its label starts a sales entry.
-            int numOfTransactions = ask<int>("How many transactions will you be recording? ", width, false, -1);
-            string content;
-
-            log("Enter transaction amounts:", true);
-
-            for(; numOfTransactions > 0; numOfTransactions--) {
-                content += to_string(ask<double>("$", width)) + "\n";
-            }
-
-            writeFile(path, content);
-            log("Sales successfully recorded!", true);
-            continue;
-        } 
-        
-        if(action == "2" || action == "View sales report") {
-            // Either the menu number or its label opens the sales report.
-            vector<double> sales = {};
-            ifstream salesFile(path / "output.txt");
-            string line;
-            size_t count = 0;
-
-            if(salesFile.peek() == EOF) {
-                // An empty file has no sales to report.
-                log("There are no sales logged.", true);
-                continue;
-            }
-
-            while(getline(salesFile, line)) {
-                count++;
-                sales.push_back(stod(line));
-            }
-
-            double total = 0;
-
-            for(size_t i = 0; i < count; i++) {
-                total += sales[i];
-            }
-
-            string totalStr = format("{:.2f}", total);
-            string averageStr = format("{:.2f}", total / count);
-
-            log("Number of sales: " + count, true);
-            log("Total Sales: $" + totalStr, true);
-            log("Average Sale: $" + averageStr, true);
+        while (
+            action != "1" &&
+            action != "2" &&
+            action != "3" &&
+            action != "Record Sales" &&
+            action != "View sales report" &&
+            action != "Exit"
+        ) {
+            cout << "Please choose one of the listed options.\n";
+            getline(cin, action);
         }
 
+        if (action == "1" || action == "Record Sales") {
+            int transactionCount = 0;
+            while (!(cin >> transactionCount) || transactionCount < 0) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "How many transactions will you be recording? ";
+            }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-    } while ( action != "Exit" && action != "3");
+            ofstream output("output.txt", ios::app);
+            if (!output) {
+                cerr << "Could not open output.txt for writing.\n";
+                return 1;
+            }
 
-    log("Thanks for using S1Sales.", true, width);
-    writeFile(path, "");
+            cout << "Enter transaction amounts:\n";
+            for (int i = 0; i < transactionCount; ++i) {
+                double sale = 0;
+                while (!(cin >> sale) || sale < 0) {
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    cout << "$";
+                }
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                output << sale << '\n';
+            }
+
+            cout << "Sales successfully recorded!\n";
+        } else if (action == "2" || action == "View sales report") {
+            ifstream input("output.txt");
+            vector<double> sales;
+            double sale = 0;
+            while (input >> sale) {
+                sales.push_back(sale);
+            }
+
+            if (sales.empty()) {
+                cout << "There are no sales logged.\n";
+            } else {
+                double total = 0;
+                for (double amount : sales) {
+                    total += amount;
+                }
+
+                cout << "Number of sales: " << sales.size() << '\n'
+                          << fixed << setprecision(2)
+                          << "Total Sales: $" << total << '\n'
+                          << "Average Sale: $" << total / sales.size() << '\n';
+            }
+        }
+    } while (action != "Exit" && action != "3");
+
+    cout << "Thanks for using S1Sales.\n";
+    ofstream("output.txt", ios::trunc);
     return 0;
 }
