@@ -1,72 +1,68 @@
 #include <iostream>
 using namespace std;
 
-void bubbleSort(int arr[], int size) {
-    int comparisons = 0;
-    for (int i = 0; i < size - 1; i++) {
-        bool swapped = false;
-        for (int j = 0; j < size - i - 1; j++) {
-            comparisons++;
-            if (arr[j] > arr[j + 1]) {
-                swapped = true;
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-            }
+void printArray(const int array[], int size) {
+    for (int i = 0; i < size; ++i) {
+        cout << array[i];
+        if (i < size - 1) {
+            cout << ' ';
         }
-        if(!swapped) break;
     }
-    cout << "Bubble Sort Checks: " << comparisons << '\n';
+    cout << '\n';
 }
 
-void selectionSort(int arr[], int size) {
-    int comparisons = 0;
-    for (int i = 0; i < size - 1; i++) {
-        int lowIdx = i;
-        for(int j = i + 1; j < size; j++) {
-            comparisons++;
-            if(arr[j] < arr[lowIdx]) lowIdx = j;
-        }
-
-        int temp = arr[i];
-        arr[i] = arr[lowIdx];
-        arr[lowIdx] = temp;
+void copyArray(const int source[], int destination[], int size) {
+    for (int i = 0; i < size; ++i) {
+        destination[i] = source[i];
     }
-    cout << "Selection Sort Checks: " << comparisons << '\n';
+}
+
+void bubbleSort(int array[], int size) {
+    int comparisons = 0;
+    int swaps = 0;
+
+    for (int pass = 0; pass < size - 1; ++pass) {
+        for (int i = 0; i < size - pass - 1; ++i) {
+            ++comparisons;
+            if (array[i] > array[i + 1]) {
+                int temp = array[i];
+                array[i] = array[i + 1];
+                array[i + 1] = temp;
+                ++swaps;
+            }
+        }
+    }
+
+    cout << "Comparisons: " << comparisons << "    Swaps: " << swaps << '\n';
 }
 
 int main() {
-    int bubbleNumbers[8] = {42, 17, 8, 99, 23, 5, 61, 14};
-    int selectionNumbers[8] = {42, 17, 8, 99, 23, 5, 61, 14};
+    const int SIZE = 8;
+    const int original[SIZE] = {42, 17, 8, 99, 23, 5, 61, 14};
+    int numbers[SIZE];
+    int choice;
 
-    cout << "Original: ";
-    for (int i = 0; i < 8; ++i) {
-        cout << bubbleNumbers[i];
-        if (i < 7) {
-            cout << ", ";
-        }
-    }
-    cout << '\n';
+    do {
+        cout << "1. Show original array\n";
+        cout << "2. Bubble sort array\n";
+        cout << "3. Exit\n";
+        cout << "Choice: ";
+        cin >> choice;
 
-    bubbleSort(bubbleNumbers, 8);
-    cout << "Bubble Sorted: ";
-    for (int i = 0; i < 8; ++i) {
-        cout << bubbleNumbers[i];
-        if (i < 7) {
-            cout << ", ";
+        if (choice == 1) {
+            cout << "Original: ";
+            printArray(original, SIZE);
+        } else if (choice == 2) {
+            copyArray(original, numbers, SIZE);
+            cout << "Original: ";
+            printArray(numbers, SIZE);
+            bubbleSort(numbers, SIZE);
+            cout << "Sorted:   ";
+            printArray(numbers, SIZE);
+        } else if (choice != 3) {
+            cout << "Invalid choice.\n";
         }
-    }
-    cout << '\n';
-
-    selectionSort(selectionNumbers, 8);
-    cout << "Selection Sorted: ";
-    for (int i = 0; i < 8; ++i) {
-        cout << selectionNumbers[i];
-        if (i < 7) {
-            cout << ", ";
-        }
-    }
-    cout << '\n';
+    } while (choice != 3);
 
     return 0;
 }
