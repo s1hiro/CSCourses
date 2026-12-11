@@ -1,50 +1,37 @@
 #include <iostream>
-#include <vector>
+#include <limits>
+using namespace std;
 
-double n1;
-double n2;
+int main() {
+    double n1{};
+    double n2{};
 
-int main()
-{
-    std::cout << "Please enter your first number" << std::endl;
-    std::cin >> n1;
-
-    std::cout << "Please enter your second number" << std::endl;
-    std::cin >> n2;
-
-    n1 = 10;
-    n2 = 4;
-
-    std::cout << "add " << n1 + n2 << std::endl;
-    std::cout << "subt " << n1 - n2 << std::endl;
-    std::cout << "mult " << n1 * n2 << std::endl;
-    std::cout << "divi " << n1 / n2 << std::endl;
-    std::cout << "avg " << (n1 + n2) / 2 << std::endl;
-
-    int nOne = 7;
-    int nTwo = 2;
-
-    std::cout << "int div " << nOne / nTwo << std::endl;
-
-    double nuOne = 7;
-    double nuTwo = 2;
-
-    std::cout << "double div " << nuOne / nuTwo << std::endl;
-
-    std::cout << std::endl;
-    std::vector<std::vector<double>> nums = {
-        {10, 5},
-        {7, 2},
-        {15.5, 4}};
-
-    for (const auto &item : nums)
-    {
-        std::cout << "add " << item[0] + item[1] << std::endl;
-        std::cout << "subt " << item[0] - item[1] << std::endl;
-        std::cout << "mult " << item[0] * item[1] << std::endl;
-        std::cout << "divi " << item[0] / item[1] << std::endl;
-        std::cout << "avg " << (item[0] + item[1]) / 2 << std::endl;
+    cout << "Please enter your first number" << endl;
+    while (!(cin >> n1)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a valid first number.\n";
+        cout << "Please enter your first number" << endl;
     }
+
+    cout << "Please enter your second number" << endl;
+    while (!(cin >> n2) || n2 == 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Please enter a valid second number other than zero.\n";
+        cout << "Please enter your second number" << endl;
+    }
+
+    cout << "add " << n1 + n2 << endl;
+    cout << "subt " << n1 - n2 << endl;
+    cout << "mult " << n1 * n2 << endl;
+    cout << "divi " << n1 / n2 << endl;
+    cout << "avg " << (n1 + n2) / 2 << endl;
+
+    const int nOne = 7;
+    const int nTwo = 2;
+    cout << "int div " << nOne / nTwo << endl;
+    cout << "double div " << n1 / n2 << endl;
 
     return 0;
 }
