@@ -1,5 +1,4 @@
 #include <iostream>
-#include <limits>
 #include <string>
 using namespace std;
 
@@ -15,38 +14,38 @@ int main() {
     cin >> name;
 
     cout << "Monthly income: ";
-    while (!(cin >> income) || income < 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> income;
+    while (income < 0) {
         cout << "Enter a nonnegative income: ";
+        cin >> income;
     }
 
     cout << "Monthly expenses: ";
-    while (!(cin >> expenses) || expenses < 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> expenses;
+    while (expenses < 0) {
         cout << "Enter nonnegative expenses: ";
+        cin >> expenses;
     }
 
     cout << "Current savings: ";
-    while (!(cin >> savings) || savings < 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> savings;
+    while (savings < 0) {
         cout << "Enter nonnegative savings: ";
+        cin >> savings;
     }
 
     cout << "Credit score: ";
-    while (!(cin >> creditScore) || creditScore < 300 || creditScore > 850) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> creditScore;
+    while (creditScore < 300 || creditScore > 850) {
         cout << "Enter a credit score from 300 through 850: ";
+        cin >> creditScore;
     }
 
     cout << "Vehicle price: ";
-    while (!(cin >> carPrice) || carPrice <= 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> carPrice;
+    while (carPrice <= 0) {
         cout << "Enter a vehicle price greater than zero: ";
+        cin >> carPrice;
     }
 
     double remainingMoney = income - expenses;

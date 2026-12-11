@@ -1,7 +1,6 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 using namespace std;
 
 int main() {
@@ -14,9 +13,7 @@ int main() {
         cout << "Choose an option: ";
         cin >> choice;
 
-        while (cin.fail() || choice < 1 || choice > 3) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        while (choice < 1 || choice > 3) {
             cout << "Please enter 1, 2, or 3: ";
             cin >> choice;
         }
@@ -24,10 +21,10 @@ int main() {
         if (choice == 1) {
             int transactionCount;
             cout << "How many transactions will you enter? ";
-            while (!(cin >> transactionCount) || transactionCount <= 0) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin >> transactionCount;
+            while (transactionCount <= 0) {
                 cout << "Enter a positive number of transactions: ";
+                cin >> transactionCount;
             }
 
             ofstream outputFile("sales.txt");
@@ -39,10 +36,10 @@ int main() {
             for (int i = 0; i < transactionCount; ++i) {
                 double sale;
                 cout << "Enter sale " << i + 1 << ": ";
-                while (!(cin >> sale) || sale < 0) {
-                    cin.clear();
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cin >> sale;
+                while (sale < 0) {
                     cout << "Enter a nonnegative sale amount: ";
+                    cin >> sale;
                 }
                 outputFile << sale << endl;
             }

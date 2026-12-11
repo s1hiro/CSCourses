@@ -1,5 +1,4 @@
 #include <iostream>
-#include <limits>
 #include <string>
 using namespace std;
 
@@ -24,28 +23,28 @@ int main() {
         cout << "Player 1 name: ";
         cin >> player1;
         cout << "Player 1 score: ";
-        while (!(cin >> score1) || score1 < 0) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin >> score1;
+        while (score1 < 0) {
             cout << "Enter a nonnegative score: ";
+            cin >> score1;
         }
 
         cout << "Player 2 name: ";
         cin >> player2;
         cout << "Player 2 score: ";
-        while (!(cin >> score2) || score2 < 0) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin >> score2;
+        while (score2 < 0) {
             cout << "Enter a nonnegative score: ";
+            cin >> score2;
         }
 
         cout << "Player 3 name: ";
         cin >> player3;
         cout << "Player 3 score: ";
-        while (!(cin >> score3) || score3 < 0) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin >> score3;
+        while (score3 < 0) {
             cout << "Enter a nonnegative score: ";
+            cin >> score3;
         }
 
         greetPlayer(player1);

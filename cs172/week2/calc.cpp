@@ -1,5 +1,4 @@
 #include <iostream>
-#include <limits>
 using namespace std;
 
 int main() {
@@ -7,19 +6,13 @@ int main() {
     double n2{};
 
     cout << "Please enter your first number" << endl;
-    while (!(cin >> n1)) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Please enter a valid first number.\n";
-        cout << "Please enter your first number" << endl;
-    }
+    cin >> n1;
 
     cout << "Please enter your second number" << endl;
-    while (!(cin >> n2) || n2 == 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Please enter a valid second number other than zero.\n";
-        cout << "Please enter your second number" << endl;
+    cin >> n2;
+    while (n2 == 0) {
+        cout << "Please enter a second number other than zero.\n";
+        cin >> n2;
     }
 
     cout << "add " << n1 + n2 << endl;

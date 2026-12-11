@@ -1,6 +1,5 @@
 #include <iomanip>
 #include <iostream>
-#include <limits>
 using namespace std;
 
 int main() {
@@ -9,10 +8,10 @@ int main() {
 
     for (int i = 0; i < SIZE; ++i) {
         cout << "Enter score " << i + 1 << ": ";
-        while (!(cin >> scores[i]) || scores[i] < 0 || scores[i] > 100) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin >> scores[i];
+        while (scores[i] < 0 || scores[i] > 100) {
             cout << "Enter a score from 0 to 100: ";
+            cin >> scores[i];
         }
     }
 
@@ -51,10 +50,10 @@ int main() {
 
     int target;
     cout << "Search for which score? ";
-    while (!(cin >> target) || target < 0 || target > 100) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin >> target;
+    while (target < 0 || target > 100) {
         cout << "Enter a score from 0 to 100: ";
+        cin >> target;
     }
 
     int foundIndex = -1;
