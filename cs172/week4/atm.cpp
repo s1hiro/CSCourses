@@ -1,18 +1,48 @@
 #include <iostream>
-#include <iomanip>
-#include <sstream>
+#include <limits>
 #include <string>
-#include "../lib/my_funcs.hpp"
 using namespace std;
 
 int main() {
-    int width = 80;
-    string name = ask<string>("What is your name? ", width);
-    double income = ask<double>("What is your income? $", width);
-    double expenses = ask<double>("What is your monthly expense? $", width);
-    double savings = ask<double>("What is your current savings balance? $", width);
-    int creditScore = ask<int>("What is your credit score? $", width);
-    double carPrice = ask<double>("What is your prospective car price? $", width, 1);
+    string name;
+    cout << "What is your name? ";
+    getline(cin, name);
+
+    double income = 0;
+    while (!(cin >> income)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "What is your income? $";
+    }
+
+    double expenses = 0;
+    while (!(cin >> expenses)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "What is your monthly expense? $";
+    }
+
+    double savings = 0;
+    while (!(cin >> savings)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "What is your current savings balance? $";
+    }
+
+    int creditScore = 0;
+    while (!(cin >> creditScore)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "What is your credit score? $";
+    }
+
+    double carPrice = 0;
+    while (!(cin >> carPrice) || carPrice < 1) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "What is your prospective car price? $";
+    }
+
     double remainingMoney = income - expenses;
     double downPayment = carPrice * 0.20;
     bool hasEmergencyFund = savings == 3 * expenses;
@@ -20,57 +50,47 @@ int main() {
 
     string financialStatus;
     if (remainingMoney >= 2000.0) {
-        // Choose the highest cash-flow tier first.
         financialStatus = "Excellent cash flow";
     } 
-    else if (remainingMoney >= 1000.0) { // Implies < 2000
-        // This tier applies after the higher cash-flow check failed.
+    else if (remainingMoney >= 1000.0) {
         financialStatus = "Good cash flow";
     } 
-    else if (remainingMoney >= 500.0) {  // Implies < 1000
-        // This tier applies after both higher cash-flow checks failed.
+    else if (remainingMoney >= 500.0) {
         financialStatus = "Limited cash flow";
     } 
-    else {                         // Implies < 500
+    else {
         financialStatus = "Financially strained";
     }
 
-    log(financialStatus, width, true);
+    cout << financialStatus << '\n';
 
     string creditStatus;
     if (creditScore >= 750) {
-        // Choose the highest credit-score tier first.
         creditStatus = "Excellent";
     } 
     else if (creditScore >= 670) {
-        // This tier applies after the higher credit-score check failed.
         creditStatus = "Good";
     } 
     else if (creditScore >= 580) {
-        // This tier applies after both higher credit-score checks failed.
         creditStatus = "Fair";
     }
     else {
         creditStatus = "Poor";
     }
 
-    log(creditStatus, width, true);
+    cout << creditStatus << '\n';
 
     if(carPrice > 12 * income || remainingMoney < 0) {
-        // Warn if the car costs over 12 times income or expenses exceed income.
-        log("WARNING: High financial risk!", width, true);
+        cout << "WARNING: High financial risk!\n";
     }
 
     if (remainingMoney >= 1000 && savings >= downPayment && creditScore >= 670) {
-        // All three checks must pass before recommending the purchase.
-        log("Financially prepared for your car!", width, true);
+        cout << "Financially prepared for your car!\n";
         if(hasEmergencyFund) {
-            // Mention the extra safety cushion when it is present.
-            log("You have a 3 month emergency fund too.", width, true);
+            cout << "You have a 3 month emergency fund too.\n";
         }
         if(highDebtRisk) {
-            // Warn about debt risk even if the other readiness checks pass.
-            log("You are at risk of high debt! Proceed with caution.", width, true);
+            cout << "You are at risk of high debt! Proceed with caution.\n";
         }
     }
     
