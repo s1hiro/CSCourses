@@ -52,7 +52,7 @@ int main() {
     double tip = subtotal * (tipPercent / 100.0);
     double grandTotal = subtotal + tax + tip;
 
-    cout << "\nS1Delights Receipt\n";
+    cout << "\nGODDARD GRILL\n";
     cout << left << setw(16) << "Item"
          << right << setw(5) << "Qty"
          << setw(12) << "Unit ($)"
