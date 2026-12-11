@@ -1,89 +1,74 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
-#include <string>
 using namespace std;
 
 int main() {
-    constexpr size_t SIZE = 8;
-    int scores[SIZE] = {};
+    const int SIZE = 8;
+    int scores[SIZE];
 
-    for (size_t i = 0; i < SIZE; ++i) {
-        cout << "Please input a score from 0-100: ";
+    for (int i = 0; i < SIZE; ++i) {
+        cout << "Enter score " << i + 1 << ": ";
         while (!(cin >> scores[i]) || scores[i] < 0 || scores[i] > 100) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Please enter a number from 0 to 100.\n";
-            cout << "Please input a score from 0-100: ";
+            cout << "Enter a score from 0 to 100: ";
         }
     }
 
     int total = 0;
-    int scores70OrAbove = 0;
-    int high = scores[0];
-    int low = scores[0];
+    int passing = 0;
+    int highest = scores[0];
+    int lowest = scores[0];
 
-    for (size_t i = 0; i < SIZE; ++i) {
-        int n = scores[i];
-        total += n;
-        if (n >= 70) {
-            scores70OrAbove++;
+    for (int i = 0; i < SIZE; ++i) {
+        total += scores[i];
+        if (scores[i] >= 70) {
+            passing++;
         }
-        if (n > high) {
-            high = n;
+        if (scores[i] > highest) {
+            highest = scores[i];
         }
-        if (n < low) {
-            low = n;
+        if (scores[i] < lowest) {
+            lowest = scores[i];
         }
     }
 
     double average = static_cast<double>(total) / SIZE;
 
-    cout << "Score Analysis\n"
-         << "Scores: ";
-    for (size_t i = 0; i < SIZE; ++i) {
-        cout << scores[i];
-        if (i < SIZE - 1) {
-            cout << ", ";
-        }
+    cout << fixed << setprecision(1);
+    cout << "===== SCORE ANALYSIS =====\n";
+    cout << "Scores:";
+    for (int i = 0; i < SIZE; ++i) {
+        cout << ' ' << scores[i];
     }
-    cout << '\n'
-         << "Total: " << total << '\n'
-         << fixed << setprecision(1)
-         << "Average: " << average << '\n'
-         << "Scores >= 70: " << scores70OrAbove << '\n'
-         << "Highest: " << high << '\n'
-         << "Lowest: " << low << '\n';
+    cout << '\n';
+    cout << "Total: " << total << '\n';
+    cout << "Average: " << average << '\n';
+    cout << "Scores at or above 70: " << passing << '\n';
+    cout << "Highest: " << highest << '\n';
+    cout << "Lowest: " << lowest << '\n';
 
-    int search = 0;
-    cout << "Search for score: ";
-    while (!(cin >> search) || search < 0 || search > 100) {
+    int target;
+    cout << "Search for which score? ";
+    while (!(cin >> target) || target < 0 || target > 100) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Please enter a number from 0 to 100.\n";
-        cout << "Search for score: ";
+        cout << "Enter a score from 0 to 100: ";
     }
 
-    int matches[SIZE] = {};
-    int matchCount = 0;
-    for (size_t i = 0; i < SIZE; ++i) {
-        if (scores[i] == search) {
-            if (matchCount == 0) {
-                cout << "First match at position " << i << '\n';
-            }
-            matches[matchCount] = i;
-            matchCount++;
+    int foundIndex = -1;
+    for (int i = 0; i < SIZE; ++i) {
+        if (foundIndex == -1 && scores[i] == target) {
+            foundIndex = i;
         }
     }
 
-    if (matchCount > 0) {
-        cout << "All matches: ";
-        for (int i = 0; i < matchCount; ++i) {
-            cout << matches[i];
-            if (i < matchCount - 1) {
-                cout << ", ";
-            }
-        }
-        cout << '\n';
+    if (foundIndex == -1) {
+        cout << "Not found.\n";
+    } else {
+        cout << "First match at position " << foundIndex + 1 << '\n';
     }
+
+    return 0;
 }
