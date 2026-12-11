@@ -1,95 +1,72 @@
-#include "../lib/my_funcs.hpp"
 #include <iostream>
-#include <vector>
+#include <limits>
 #include <string>
-#include <algorithm>
 using namespace std;
 
-/*
-    request three player names and nonnegative scores; 
-    greet each player; print all three scores; 
-    determine the highest score; 
-    announce the winning name. If the top score is tied, 
-    clearly report a tie instead of arbitrarily selecting 
-    a champion.
-*/
-
-size_t width = 80;
-
-void showBanner();
-
-void greetPlayer(string name) {
-    log("Welcome, " + name + "!", true);
-};
-
-void announceScore(string player, int points) {
-    log(player + " Scored " + to_string(points) + " points!", true);
-};
-
-void showChampion(string name) {
-    log(name + " is the champion!", true);
-};
-
-void showGoodbye() {
-    log("Thanks for playing at S1Arcade!", true);
-}
-
 int main() {
-    char cont = 'n';
+    cout << "====================\n"
+              << "Welcome to S1Arcade!\n"
+              << "====================\n";
+
+    string continuePlaying = "y";
     do {
-        log("Please input 3 names!", true);
-        vector<pair<string, int>> players = {};
-        for(size_t i = 0; i < 3; i++) {
-            string tempName = ask<string>("Name " + to_string(i + 1) + ": ", width, true);
-            double tempScore = ask<double>(tempName + "'s Score: ", width, true);
-            players.emplace_back(tempName, tempScore);
-            greetPlayer(tempName);
+        cout << "Please input 3 names!\n";
+        string names[3];
+        int scores[3];
+
+        for (int i = 0; i < 3; ++i) {
+            cout << "Name " << i + 1 << ": ";
+            getline(cin, names[i]);
+
+            cout << names[i] << "'s Score: ";
+            while (!(cin >> scores[i]) || scores[i] < 0) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Please enter a nonnegative score.\n";
+                cout << names[i] << "'s Score: ";
+            }
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Welcome, " << names[i] << "!\n";
         }
 
-        for(size_t i = 0; i < 3; i++) {
-            announceScore(players[i].first, players[i].second);
+        int highestScore = scores[0];
+        int winnerCount = 0;
+        for (int i = 0; i < 3; ++i) {
+            cout << names[i] << " Scored " << scores[i] << " points!\n";
+            if (scores[i] > highestScore) {
+                highestScore = scores[i];
+                winnerCount = 1;
+            } else if (scores[i] == highestScore) {
+                ++winnerCount;
+            }
         }
 
-        //sort(arg1, arg2) tells sort what range of what 
-        //vector/list to sort
-        sort(players.begin(), players.end(), 
-        [](const auto& player1, const auto& player2) {
-            return player1.second > player2.second;
-        });
+        if (winnerCount > 1) {
+            cout << "There was a tie! No champions.\n";
+        } else {
+            for (int i = 0; i < 3; ++i) {
+                if (scores[i] == highestScore) {
+                    cout << names[i] << " is the champion!\n";
+                    break;
+                }
+            }
+        }
 
-        //[](args)
-        //is a lambda function -- like () => {} in js.
-        //this is how sort should sort; you provide logic
-
-        //BUT, args must be defined explicitly and how 
-        //you plan to use it - whether by reference,
-        //or by copy
-
-        if(
-            players[0].second == players[1].second ||
-            players[1].second == players[2].second ||
-            players[0].second == players[2].second
+        cout << "Would you like to continue? (y/n) ";
+        getline(cin, continuePlaying);
+        while (
+            continuePlaying != "y" &&
+            continuePlaying != "Y" &&
+            continuePlaying != "n" &&
+            continuePlaying != "N"
         ) {
-            // Any matching pair means the players are tied for the top score.
-            log("There was a tie! No champions.", true);
-        } else { 
-            showChampion(players[0].first);
+            cout << "Please enter y or n.\n";
+            cout << "Would you like to continue? (y/n) ";
+            getline(cin, continuePlaying);
         }
+    } while (continuePlaying == "y" || continuePlaying == "Y");
 
-        cont = ask<char>(
-            "Would you like to continue? (y/n) ", 
-            80, 
-            vector<variant<char>>{'y', 'Y', 'n', 'N'}, 
-            false
-        );
-    } while ( cont == 'y' || cont == 'Y' );
-    showGoodbye();
-
+    cout << "Thanks for playing at S1Arcade!\n";
     return 0;
 }
-
-void showBanner() {
-    printBorder(80, "=");
-    log("Welcome to S1Arcade!", true);
-    printBorder(80, "=");
-};
