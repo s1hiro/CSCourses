@@ -3,70 +3,101 @@
 #include <string>
 using namespace std;
 
+void showBanner();
+void greetPlayer(string name);
+void announceScore(string player, int points);
+void showChampion(string name);
+void showGoodbye();
+
 int main() {
-    cout << "====================\n"
-              << "Welcome to S1Arcade!\n"
-              << "====================\n";
+    showBanner();
 
-    string continuePlaying = "y";
+    char playAgain;
     do {
-        cout << "Please input 3 names!\n";
-        string names[3];
-        int scores[3];
+        string player1;
+        string player2;
+        string player3;
+        int score1;
+        int score2;
+        int score3;
 
-        for (int i = 0; i < 3; ++i) {
-            cout << "Name " << i + 1 << ": ";
-            getline(cin, names[i]);
-
-            cout << names[i] << "'s Score: ";
-            while (!(cin >> scores[i]) || scores[i] < 0) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Please enter a nonnegative score.\n";
-                cout << names[i] << "'s Score: ";
-            }
+        cout << "Player 1 name: ";
+        cin >> player1;
+        cout << "Player 1 score: ";
+        while (!(cin >> score1) || score1 < 0) {
+            cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-            cout << "Welcome, " << names[i] << "!\n";
+            cout << "Enter a nonnegative score: ";
         }
 
-        int highestScore = scores[0];
-        int winnerCount = 0;
-        for (int i = 0; i < 3; ++i) {
-            cout << names[i] << " Scored " << scores[i] << " points!\n";
-            if (scores[i] > highestScore) {
-                highestScore = scores[i];
-                winnerCount = 1;
-            } else if (scores[i] == highestScore) {
-                ++winnerCount;
-            }
+        cout << "Player 2 name: ";
+        cin >> player2;
+        cout << "Player 2 score: ";
+        while (!(cin >> score2) || score2 < 0) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter a nonnegative score: ";
         }
 
-        if (winnerCount > 1) {
-            cout << "There was a tie! No champions.\n";
+        cout << "Player 3 name: ";
+        cin >> player3;
+        cout << "Player 3 score: ";
+        while (!(cin >> score3) || score3 < 0) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Enter a nonnegative score: ";
+        }
+
+        greetPlayer(player1);
+        greetPlayer(player2);
+        greetPlayer(player3);
+        announceScore(player1, score1);
+        announceScore(player2, score2);
+        announceScore(player3, score3);
+
+        if (score1 > score2 && score1 > score3) {
+            showChampion(player1);
+        } else if (score2 > score1 && score2 > score3) {
+            showChampion(player2);
+        } else if (score3 > score1 && score3 > score2) {
+            showChampion(player3);
         } else {
-            for (int i = 0; i < 3; ++i) {
-                if (scores[i] == highestScore) {
-                    cout << names[i] << " is the champion!\n";
-                    break;
-                }
-            }
+            cout << "Tie: there is no single champion.\n";
         }
 
-        cout << "Would you like to continue? (y/n) ";
-        getline(cin, continuePlaying);
+        cout << "Play another tournament? (Y/N): ";
+        cin >> playAgain;
         while (
-            continuePlaying != "y" &&
-            continuePlaying != "Y" &&
-            continuePlaying != "n" &&
-            continuePlaying != "N"
+            playAgain != 'Y' &&
+            playAgain != 'y' &&
+            playAgain != 'N' &&
+            playAgain != 'n'
         ) {
-            cout << "Please enter y or n.\n";
-            cout << "Would you like to continue? (y/n) ";
-            getline(cin, continuePlaying);
+            cout << "Enter Y or N: ";
+            cin >> playAgain;
         }
-    } while (continuePlaying == "y" || continuePlaying == "Y");
+    } while (playAgain == 'Y' || playAgain == 'y');
 
-    cout << "Thanks for playing at S1Arcade!\n";
+    showGoodbye();
     return 0;
+}
+
+void showBanner() {
+    cout << "===== GODDARD ARCADE =====\n";
+}
+
+void greetPlayer(string name) {
+    cout << "Welcome, " << name << "!\n";
+}
+
+void announceScore(string player, int points) {
+    cout << player << " scored " << points << " points!\n";
+}
+
+void showChampion(string name) {
+    cout << "Champion: " << name << "!\n";
+}
+
+void showGoodbye() {
+    cout << "Thanks for playing!\n";
 }
